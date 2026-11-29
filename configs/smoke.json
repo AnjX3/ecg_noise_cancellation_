@@ -1,0 +1,24 @@
+{
+  "name": "smoke",
+  "seconds": 6.0,
+  "fs": 250,
+  "warmup_seconds": 1.0,
+  "delta": 1e-6,
+  "validation_seeds": [100, 103],
+  "test_seeds": [1000, 1003],
+  "tuning": {
+    "scale": 1.0,
+    "num_taps": [4, 8],
+    "lms_steps": [0.005, 0.01, 0.02],
+    "nlms_steps": [0.02, 0.05, 0.1]
+  },
+  "conditions": [
+    {"name": "scale_0.3", "scale": 0.3},
+    {"name": "scale_1", "scale": 1.0},
+    {"name": "scale_3", "scale": 3.0},
+    {"name": "pathway_change", "scale": 1.0, "pathway_change_at": 3.0},
+    {"name": "leakage_0.2", "scale": 1.0, "leakage": 0.2}
+  ],
+  "timing_repeats": 1,
+  "output_dir": "results/smoke"
+}
