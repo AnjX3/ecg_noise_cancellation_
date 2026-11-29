@@ -35,6 +35,7 @@ No clinical claims are made.
 | [configs/](configs/) | `smoke.json` (quick check) and `final.json` (reported results) |
 | [results/](results/) | Final CSVs, `params.json` and [figures](results/figures/) |
 | [tests/](tests/) | Hand-computed examples, edge cases, properties, end-to-end smoke run |
+| [report/](report/) | Report source (`report.md`), build script and `report.pdf` |
 | [docs/progress.md](docs/progress.md) | Development log and decisions |
 | [docs/ai_usage.md](docs/ai_usage.md) | Declaration of AI assistance |
 
