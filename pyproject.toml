@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+# Lets the tests import the package as `src.<module>` from the repository root.
+pythonpath = ["."]
+testpaths = ["tests"]

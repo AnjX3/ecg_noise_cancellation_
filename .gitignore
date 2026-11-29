@@ -1,0 +1,20 @@
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# OS / editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Copyrighted papers must not be published in this public repository
+*.pdf
+!report/*.pdf
+
+# Large or temporary experiment outputs (small final tables/figures are kept)
+results/tmp/
