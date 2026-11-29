@@ -30,3 +30,28 @@ may not win everywhere. Settings must be tuned on validation data before any con
 * `run_experiments.py` with smoke and final configs, CSV output.
 * Tune M, μ, μ̃ on validation data at scale 1, then freeze.
 * Figures, stress cases, ablation, runtime.
+
+## 29 Nov 2026
+
+**Done**
+* `src/experiment.py`, `run_experiments.py`, `src/figures.py`, configs and an
+  end-to-end smoke test (45 tests pass).
+* Full run (`configs/final.json`) in about 7 s on an Apple M4.
+
+**Decisions and problems**
+* First tuning grid put the best LMS step (0.05) at the top edge of the grid,
+  so a larger step might have been better. Widened both grids equally
+  (7 steps each): the same settings won and are now inside the grids.
+* The `wins` column counted positive differences for every metric, which is
+  wrong for error metrics (smaller is better). Fixed and documented.
+* Ablation constant = mean tap energy on validation recordings (reference only).
+
+**Results (test seeds 1000–1019, NLMS − LMS SNR improvement)**
+* Scale 1: +0.17 dB; scale 3: +13.6 dB (LMS erratic); scale 0.3: −0.6 dB.
+* Pathway change and leakage: differences below 0.25 dB.
+* Hypothesis supported for a louder reference, not for a quieter one: NLMS
+  adapts faster there but has more steady-state fluctuation.
+
+**Next**
+* Report (2–3 pages, PDF), slides and recorded video, final clean-clone check,
+  tag `v1.0-submission`.
