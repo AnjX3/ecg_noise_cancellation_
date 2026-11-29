@@ -1,0 +1,91 @@
+{
+  "config": {
+    "name": "final",
+    "seconds": 12.0,
+    "fs": 250,
+    "warmup_seconds": 1.0,
+    "delta": 1e-06,
+    "validation_seeds": [
+      100,
+      110
+    ],
+    "test_seeds": [
+      1000,
+      1020
+    ],
+    "tuning": {
+      "scale": 1.0,
+      "num_taps": [
+        4,
+        8,
+        16
+      ],
+      "lms_steps": [
+        0.002,
+        0.005,
+        0.01,
+        0.02,
+        0.05,
+        0.1,
+        0.2
+      ],
+      "nlms_steps": [
+        0.02,
+        0.05,
+        0.1,
+        0.2,
+        0.5,
+        1.0,
+        1.5
+      ]
+    },
+    "conditions": [
+      {
+        "name": "scale_0.3",
+        "scale": 0.3
+      },
+      {
+        "name": "scale_1",
+        "scale": 1.0
+      },
+      {
+        "name": "scale_3",
+        "scale": 3.0
+      },
+      {
+        "name": "pathway_change",
+        "scale": 1.0,
+        "pathway_change_at": 6.0
+      },
+      {
+        "name": "leakage_0.2",
+        "scale": 1.0,
+        "leakage": 0.2
+      }
+    ],
+    "timing_repeats": 3,
+    "output_dir": "results"
+  },
+  "params": {
+    "lms": {
+      "num_taps": 4,
+      "step_size": 0.05,
+      "val_snr_improvement_db": 16.712368564476563
+    },
+    "nlms": {
+      "num_taps": 4,
+      "step_size": 0.1,
+      "val_snr_improvement_db": 16.754652285945593
+    },
+    "ablation": {
+      "num_taps": 4,
+      "step_size": 0.1,
+      "fixed_energy": 2.1650261989179986
+    }
+  },
+  "python": "3.13.5",
+  "numpy": "2.1.3",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "processor": "arm",
+  "runtime_note": "median of timing_repeats runs per recording, after a warm-up call; excludes data generation and tuning"
+}
