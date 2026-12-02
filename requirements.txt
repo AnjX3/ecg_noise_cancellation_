@@ -2,4 +2,6 @@
 numpy==2.1.3
 scipy==1.15.3
 matplotlib==3.10.0
+# matplotlib dependency; newer versions print deprecation warnings during tests
+pyparsing==3.2.0
 pytest==8.3.4
